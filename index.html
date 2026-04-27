@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Canada Co-op & Internship Directory — IT / Computer Engineering</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #0a0d12;
+    --surface: #111520;
+    --surface2: #161c2d;
+    --border: #1e2a40;
+    --accent: #2563eb;
+    --accent2: #38bdf8;
+    --gold: #f59e0b;
+    --green: #10b981;
+    --red: #f43f5e;
+    --purple: #a78bfa;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --dim: #94a3b8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 32px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(37,99,235,0.25) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(56,189,248,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    display: inline-block;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--accent2);
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.3);
+    padding: 3px 10px;
+    border-radius: 4px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 48px);
+    font-weight: 400;
+    line-height: 1.1;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+  h1 em {
+    color: var(--accent2);
+    font-style: italic;
+  }
+  .header-sub {
+    color: var(--dim);
+    font-size: 15px;
+    max-width: 600px;
+    margin-bottom: 24px;
+  }
+  .stats-row {
+    display: flex;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .stat {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--dim);
+  }
+  .stat-dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+  }
+
+  /* CONTROLS */
+  .controls {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(10,13,18,0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 32px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .search-wrap {
+    position: relative;
+    flex: 1;
+    min-width: 200px;
+    max-width: 340px;
+  }
+  .search-icon {
+    position: absolute;
+    left: 12px; top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 14px;
+  }
+  input[type="search"] {
+    width: 100%;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 9px 12px 9px 36px;
+    border-radius: 8px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 13px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  input[type="search"]:focus { border-color: var(--accent); }
+  input[type="search"]::placeholder { color: var(--muted); }
+
+  .filters {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  .filter-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--dim);
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-family: 'DM Sans', sans-serif;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  .filter-btn:hover { border-color: var(--accent); color: var(--text); }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+  .count-label {
+    margin-left: auto;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  /* MAIN GRID */
+  main {
+    padding: 28px 32px 60px;
+    max-width: 1400px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 14px;
+    margin-top: 32px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px 20px;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+  .card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px;
+    height: 100%;
+    border-radius: 10px 0 0 10px;
+  }
+  .card[data-cat="bank"]::before { background: var(--gold); }
+  .card[data-cat="tech"]::before { background: var(--accent); }
+  .card[data-cat="mnc"]::before { background: var(--purple); }
+  .card[data-cat="consulting"]::before { background: var(--green); }
+  .card[data-cat="telecom"]::before { background: var(--accent2); }
+  .card[data-cat="other"]::before { background: var(--red); }
+  .card[data-cat="insurance"]::before { background: #fb923c; }
+
+  .card:hover {
+    border-color: rgba(37,99,235,0.5);
+    background: var(--surface2);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+  }
+  .card.hidden { display: none; }
+
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .company-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+    line-height: 1.3;
+  }
+  .company-num {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--muted);
+    background: var(--bg);
+    padding: 2px 6px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    flex-shrink: 0;
+    margin-left: 8px;
+    margin-top: 2px;
+  }
+
+  .badges {
+    display: flex;
+    gap: 5px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 500;
+    padding: 2px 7px;
+    border-radius: 3px;
+    letter-spacing: 0.04em;
+  }
+  .badge-bank { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .badge-tech { background: rgba(37,99,235,0.15); color: #60a5fa; border: 1px solid rgba(37,99,235,0.3); }
+  .badge-mnc { background: rgba(167,139,250,0.15); color: #c4b5fd; border: 1px solid rgba(167,139,250,0.3); }
+  .badge-consulting { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+  .badge-telecom { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
+  .badge-insurance { background: rgba(251,146,60,0.15); color: #fdba74; border: 1px solid rgba(251,146,60,0.3); }
+  .badge-other { background: rgba(244,63,94,0.15); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+  .badge-ai { background: rgba(168,85,247,0.15); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.3); }
+  .badge-swe { background: rgba(20,184,166,0.15); color: #5eead4; border: 1px solid rgba(20,184,166,0.3); }
+
+  .desc {
+    color: var(--dim);
+    font-size: 12.5px;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+
+  .card-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(37,99,235,0.12);
+    border: 1px solid rgba(37,99,235,0.35);
+    color: var(--accent2);
+    text-decoration: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.15s;
+    word-break: break-all;
+  }
+  .card-link:hover {
+    background: rgba(37,99,235,0.25);
+    color: #fff;
+    border-color: var(--accent);
+  }
+  .card-link svg { flex-shrink: 0; }
+
+  /* LEGEND */
+  .legend {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 32px;
+    border-bottom: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .legend-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 12px; color: var(--dim);
+  }
+  .legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+
+  /* NO RESULTS */
+  .no-results {
+    text-align: center;
+    padding: 60px 20px;
+    color: var(--muted);
+    font-size: 14px;
+    display: none;
+  }
+
+  @media (max-width: 640px) {
+    header, main, .controls { padding-left: 16px; padding-right: 16px; }
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-tag">🍁 Canada · Fall 2025 / 2026</div>
+  <h1>Co-op & Internship <em>Directory</em></h1>
+  <p class="header-sub">65+ companies hiring Computer Engineering & IT students across Toronto, Ontario, and Canada-wide. Roles in Software Engineering, AI/ML, Data Science & more.</p>
+  <div class="stats-row">
+    <div class="stat"><span class="stat-dot" style="background:var(--gold)"></span> Canadian Banks</div>
+    <div class="stat"><span class="stat-dot" style="background:var(--accent)"></span> Tech / Startups</div>
+    <div class="stat"><span class="stat-dot" style="background:var(--purple)"></span> MNCs in Canada</div>
+    <div class="stat"><span class="stat-dot" style="background:var(--green)"></span> Consulting Firms</div>
+    <div class="stat"><span class="stat-dot" style="background:var(--accent2)"></span> Telecom</div>
+    <div class="stat"><span class="stat-dot" style="background:var(--red)"></span> Other</div>
+  </div>
+</header>
+
+<div class="legend">
+  <span style="font-size:12px;color:var(--muted);font-weight:600;margin-right:4px;">SIDEBAR COLOR ▸</span>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--gold)"></div>Bank</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent)"></div>Tech/Startup</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--purple)"></div>MNC</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--green)"></div>Consulting</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--accent2)"></div>Telecom</div>
+  <div class="legend-item"><div class="legend-dot" style="background:#fb923c"></div>Insurance</div>
+  <div class="legend-item"><div class="legend-dot" style="background:var(--red)"></div>Other</div>
+</div>
+
+<div class="controls">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="search" id="searchInput" placeholder="Search company, role, category…" oninput="filterCards()">
+  </div>
+  <div class="filters">
+    <button class="filter-btn active" onclick="filterCat('all', this)">All</button>
+    <button class="filter-btn" onclick="filterCat('bank', this)">🏦 Banks</button>
+    <button class="filter-btn" onclick="filterCat('tech', this)">💻 Tech</button>
+    <button class="filter-btn" onclick="filterCat('mnc', this)">🌐 MNCs</button>
+    <button class="filter-btn" onclick="filterCat('consulting', this)">📊 Consulting</button>
+    <button class="filter-btn" onclick="filterCat('telecom', this)">📡 Telecom</button>
+    <button class="filter-btn" onclick="filterCat('insurance', this)">🛡️ Insurance</button>
+    <button class="filter-btn" onclick="filterCat('other', this)">🏢 Other</button>
+  </div>
+  <span class="count-label" id="countLabel">65 companies</span>
+</div>
+
+<main>
+  <p class="section-title">🏦 Canadian Big 6 Banks</p>
+  <div class="grid" id="companyGrid">
+
+    <div class="card" data-cat="bank" data-tags="bank rbc royal bank software engineering ai ml data science coop internship toronto">
+      <div class="card-top"><span class="company-name">RBC — Royal Bank of Canada</span><span class="company-num">#01</span></div>
+      <div class="badges"><span class="badge badge-bank">Bank</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/ML</span></div>
+      <p class="desc">Canada's largest bank. Hires SWE, data science, AI/ML, and IT interns across Toronto HQ. Also has <strong>RBC Borealis</strong> (AI research lab) internships.</p>
+      <a class="card-link" href="https://jobs.rbc.com/ca/en/featuredopportunities/student-early-talent-jobs" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        jobs.rbc.com — Student & Co-op Jobs
+      </a>
+    </div>
+
+    <div class="card" data-cat="bank" data-tags="bank td toronto dominion software engineering data analytics coop internship toronto ai">
+      <div class="card-top"><span class="company-name">TD Bank</span><span class="company-num">#02</span></div>
+      <div class="badges"><span class="badge badge-bank">Bank</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/Data</span></div>
+      <p class="desc">Major Canadian bank with a large AI2 (Analytics, Insights & AI) team. Fall, winter, and summer co-op terms in technology, data, and engineering.</p>
+      <a class="card-link" href="https://careers.td.com/student-new-grads/early-talent-programs/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        careers.td.com — Early Talent Programs
+      </a>
+    </div>
+
+    <div class="card" data-cat="bank" data-tags="bank bmo bank of montreal software engineering coop internship toronto technology">
+      <div class="card-top"><span class="company-name">BMO — Bank of Montreal</span><span class="company-num">#03</span></div>
+      <div class="badges"><span class="badge badge-bank">Bank</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Hires IT, software, data, and analytics co-op students. Internships available across fall, winter, and summer terms in Toronto.</p>
+      <a class="card-link" href="https://jobs.bmo.com/ca/en/interns-and-co-ops-search" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        jobs.bmo.com — Intern & Co-op Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="bank" data-tags="bank cibc canadian imperial bank software engineering data coop internship toronto">
+      <div class="card-top"><span class="company-name">CIBC</span><span class="company-num">#04</span></div>
+      <div class="badges"><span class="badge badge-bank">Bank</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Offers winter, summer, and fall co-op terms in technology, digital innovation, data science, and more. Toronto-based.</p>
+      <a class="card-link" href="https://www.cibc.com/en/about-cibc/careers/students-and-graduates/internships-and-co-op-students.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        cibc.com — Co-op & Internship Page
+      </a>
+    </div>
+
+    <div class="card" data-cat="bank" data-tags="bank scotiabank velocity software engineering data coop internship toronto technology">
+      <div class="card-top"><span class="company-name">Scotiabank</span><span class="company-num">#05</span></div>
+      <div class="badges"><span class="badge badge-bank">Bank</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">Data</span></div>
+      <p class="desc">Features the Velocity co-op program. Hires across 10+ business lines including technology, finance, and risk management. January, May, September start dates.</p>
+      <a class="card-link" href="https://www.scotiabank.com/careers/en/careers/careers-students-and-new-grads.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        scotiabank.com — Students & New Grads
+      </a>
+    </div>
+
+    <div class="card" data-cat="bank" data-tags="bank national bank software engineering data coop internship montreal toronto">
+      <div class="card-top"><span class="company-name">National Bank of Canada</span><span class="company-num">#06</span></div>
+      <div class="badges"><span class="badge badge-bank">Bank</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Offers co-op and internship placements in technology, data analytics, and digital banking. Offices in Montreal and Toronto.</p>
+      <a class="card-link" href="https://www.nbc.ca/about-us/careers/students-and-new-graduates.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        nbc.ca — Students & New Graduates
+      </a>
+    </div>
+
+    <div class="card" data-cat="bank" data-tags="bank rbc borealis ai ml research internship toronto machine learning">
+      <div class="card-top"><span class="company-name">RBC Borealis (AI Research)</span><span class="company-num">#07</span></div>
+      <div class="badges"><span class="badge badge-bank">Bank</span><span class="badge badge-ai">AI/ML Research</span></div>
+      <p class="desc">RBC's AI research lab in Toronto. Offers ML researcher internships and engineering co-ops. 90+ publications, deep learning, NLP, reinforcement learning projects.</p>
+      <a class="card-link" href="https://rbcborealis.com/internships/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        rbcborealis.com — ML Internships
+      </a>
+    </div>
+
+  </div>
+
+  <p class="section-title">💻 Canadian Tech Companies & Startups</p>
+  <div class="grid">
+
+    <div class="card" data-cat="tech" data-tags="shopify ecommerce software engineering data internship coop toronto ottawa dev degree">
+      <div class="card-top"><span class="company-name">Shopify</span><span class="company-num">#08</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">Data</span></div>
+      <p class="desc">Canada's biggest tech company. Engineering & Data Internship program, plus the exclusive Dev Degree (work + school). Toronto/Ottawa offices, 3 days/week in-person.</p>
+      <a class="card-link" href="https://internships.shopify.com/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        internships.shopify.com
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="cohere ai ml nlp software engineering internship coop toronto machine learning llm">
+      <div class="card-top"><span class="company-name">Cohere</span><span class="company-num">#09</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech</span><span class="badge badge-ai">AI/ML/NLP</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Leading Canadian AI company (LLMs, enterprise AI). Hires ML and SWE interns in Toronto. One of the hottest AI coop destinations in Canada.</p>
+      <a class="card-link" href="https://cohere.com/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        cohere.com/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="thomson reuters software engineering data analytics coop internship toronto ai legal">
+      <div class="card-top"><span class="company-name">Thomson Reuters</span><span class="company-num">#10</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech/Media</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI</span></div>
+      <p class="desc">Global info-services company headquartered in Toronto. Hires software engineers, data scientists, and AI developers as co-ops and interns.</p>
+      <a class="card-link" href="https://careers.thomsonreuters.com/us/en/students-and-graduates" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        thomsonreuters.com — Students & Grads
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="layer6 ai td machine learning deep learning internship research toronto">
+      <div class="card-top"><span class="company-name">Layer6 AI (TD subsidiary)</span><span class="company-num">#11</span></div>
+      <div class="badges"><span class="badge badge-tech">AI Lab</span><span class="badge badge-ai">AI/ML Research</span></div>
+      <p class="desc">AI research lab owned by TD Bank, based in Toronto. Works on deep learning, recommendation systems, and NLP. Apply through TD's early talent portal.</p>
+      <a class="card-link" href="https://layer6.ai/careers/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        layer6.ai/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="soti mobile software developer coop mississauga ontario internship">
+      <div class="card-top"><span class="company-name">SOTI</span><span class="company-num">#12</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Mobile device management SaaS company in Mississauga. Offers 4-month and 12-month software developer intern/co-op positions.</p>
+      <a class="card-link" href="https://soti.net/company/careers/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        soti.net/company/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="big viking games mobile gaming software product internship toronto">
+      <div class="card-top"><span class="company-name">Big Viking Games</span><span class="company-num">#13</span></div>
+      <div class="badges"><span class="badge badge-tech">Gaming</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Toronto-based mobile gaming company. Hires software and product management interns for 4-month terms.</p>
+      <a class="card-link" href="https://www.bigvikinggames.com/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        bigvikinggames.com/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="wealthsimple fintech software engineering coop internship toronto data platform">
+      <div class="card-top"><span class="company-name">Wealthsimple</span><span class="company-num">#14</span></div>
+      <div class="badges"><span class="badge badge-tech">Fintech</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Canada's leading fintech and investment platform, headquartered in Toronto. Hires software engineering interns across backend, frontend, data, and platform teams.</p>
+      <a class="card-link" href="https://www.wealthsimple.com/en-ca/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        wealthsimple.com/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="nrt technology gaming lottery software coop internship toronto ontario">
+      <div class="card-top"><span class="company-name">NRT Technology Corp</span><span class="company-num">#15</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech</span><span class="badge badge-swe">SWE/Data</span></div>
+      <p class="desc">Toronto-based gaming/lottery tech company. Hires data and software engineering co-ops for analytics and dashboard work.</p>
+      <a class="card-link" href="https://www.nrt-us.com/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        nrt-us.com/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="geotab fleet technology software engineering data science coop internship oakville ontario">
+      <div class="card-top"><span class="company-name">Geotab</span><span class="company-num">#16</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech/IoT</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">Data</span></div>
+      <p class="desc">Global leader in fleet telematics and IoT, based in Oakville, Ontario. Offers software, data, and embedded systems co-op positions.</p>
+      <a class="card-link" href="https://www.geotab.com/careers/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        geotab.com/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="d2l desire2learn edtech software engineering coop internship waterloo toronto">
+      <div class="card-top"><span class="company-name">D2L (Desire2Learn)</span><span class="company-num">#17</span></div>
+      <div class="badges"><span class="badge badge-tech">EdTech</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Waterloo-based ed-tech company. Offers software engineering co-ops in cloud, backend, frontend, and QA roles. Welcoming of early-stage students.</p>
+      <a class="card-link" href="https://www.d2l.com/careers/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        d2l.com/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="clearco fintech software data engineering coop internship toronto">
+      <div class="card-top"><span class="company-name">Clearco</span><span class="company-num">#18</span></div>
+      <div class="badges"><span class="badge badge-tech">Fintech</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Toronto-based fintech startup. Hires software and data engineering interns working on real financial infrastructure products.</p>
+      <a class="card-link" href="https://clear.co/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        clear.co/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="ecobee smart home iot software engineering embedded coop internship toronto">
+      <div class="card-top"><span class="company-name">Ecobee</span><span class="company-num">#19</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech/IoT</span><span class="badge badge-swe">SWE/Embedded</span></div>
+      <p class="desc">Toronto-based smart home company. Offers co-op roles in embedded systems, backend, data science, and firmware engineering.</p>
+      <a class="card-link" href="https://www.ecobee.com/en-ca/careers/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        ecobee.com/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="ada support ai conversational software engineering coop internship toronto">
+      <div class="card-top"><span class="company-name">Ada Support</span><span class="company-num">#20</span></div>
+      <div class="badges"><span class="badge badge-tech">AI/SaaS</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI</span></div>
+      <p class="desc">AI-powered customer service automation company, Toronto-based. Hires engineering interns working on conversational AI products.</p>
+      <a class="card-link" href="https://www.ada.cx/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        ada.cx/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="prodigy education gamified math software engineering coop toronto">
+      <div class="card-top"><span class="company-name">Prodigy Education</span><span class="company-num">#21</span></div>
+      <div class="badges"><span class="badge badge-tech">EdTech</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Toronto-based gamified learning platform for kids. Offers software engineering co-op opportunities across their engineering teams.</p>
+      <a class="card-link" href="https://www.prodigygame.com/main-en/about/careers/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        prodigygame.com — Careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="lightspeed commerce ecommerce software engineering coop internship montreal toronto">
+      <div class="card-top"><span class="company-name">Lightspeed Commerce</span><span class="company-num">#22</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech/Commerce</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Canadian cloud-based POS and e-commerce platform (Montreal/Toronto). Hires software engineering interns across backend, data, and infrastructure teams.</p>
+      <a class="card-link" href="https://www.lightspeedhq.com/careers/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        lightspeedhq.com/careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="kinaxis supply chain software engineering coop internship ottawa ontario">
+      <div class="card-top"><span class="company-name">Kinaxis</span><span class="company-num">#23</span></div>
+      <div class="badges"><span class="badge badge-tech">Tech/SaaS</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI</span></div>
+      <p class="desc">Ottawa-based supply chain AI/SaaS company. Actively hires co-op students in software development, QA, and AI/ML roles.</p>
+      <a class="card-link" href="https://www.kinaxis.com/en/company/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        kinaxis.com — Careers
+      </a>
+    </div>
+
+  </div>
+
+  <p class="section-title">🌐 MNCs with Major Canadian Presence</p>
+  <div class="grid">
+
+    <div class="card" data-cat="mnc" data-tags="google toronto software engineering internship coop ai ml data science">
+      <div class="card-top"><span class="company-name">Google Canada (Toronto)</span><span class="company-num">#24</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/ML</span></div>
+      <p class="desc">Google's Toronto Engineering office is one of its largest outside the US. Hires STEP interns, SWE interns, and BOLD fellows. Apply through central careers portal.</p>
+      <a class="card-link" href="https://www.google.com/about/careers/applications/jobs/results?jlo=en-US&location=Toronto,+Canada&target_level=INTERN_AND_APPRENTICE" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        Google Careers — Toronto Intern Jobs
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="microsoft canada toronto software engineering internship coop ai cloud azure">
+      <div class="card-top"><span class="company-name">Microsoft Canada</span><span class="company-num">#25</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/Cloud</span></div>
+      <p class="desc">Large Canadian presence across Toronto and Vancouver. Offers SWE, AI/ML, cloud, and data internships year-round. Apply via main Microsoft Careers site.</p>
+      <a class="card-link" href="https://careers.microsoft.com/students/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        careers.microsoft.com/students
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="amazon aws toronto software engineering internship coop data science machine learning">
+      <div class="card-top"><span class="company-name">Amazon / AWS Canada</span><span class="company-num">#26</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/Cloud</span></div>
+      <p class="desc">Amazon and AWS have large operations in Toronto. Hire SWE, data engineering, ML, and cloud interns. Large annual intern intake.</p>
+      <a class="card-link" href="https://www.amazon.jobs/content/en/student-programs/internships" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        amazon.jobs — Student Internship Programs
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="apple toronto software engineering internship coop data science hardware">
+      <div class="card-top"><span class="company-name">Apple Canada (Toronto)</span><span class="company-num">#27</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Apple's Toronto engineering office works on Maps, AI/ML, and more. Occasionally hires SWE interns in Canada. Apply through Apple's main careers portal.</p>
+      <a class="card-link" href="https://jobs.apple.com/en-us/search?location=canada-CAN&team=internships-STDNT-INTRN" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        Apple Careers — Canada Internships
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="ibm canada markham software developer data science ai cloud internship coop">
+      <div class="card-top"><span class="company-name">IBM Canada (Markham)</span><span class="company-num">#28</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/Cloud</span></div>
+      <p class="desc">IBM's Canadian HQ is in Markham, Ontario. Hires data scientists, software developers, and AI engineers as co-op students (4–16 month terms).</p>
+      <a class="card-link" href="https://www.ibm.com/ca-en/employment/internships/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        ibm.com/ca-en — Internships
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="qualcomm canada markham computer engineering embedded software internship coop chip semiconductor">
+      <div class="card-top"><span class="company-name">Qualcomm Canada (Markham)</span><span class="company-num">#29</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/Hardware</span></div>
+      <p class="desc">Qualcomm's large Markham office hires computer engineering, EE, and CS interns in hardware/software, ML, and systems. 4–16 month terms.</p>
+      <a class="card-link" href="https://www.qualcomm.com/company/careers/internships-and-early-in-career-opportunities" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        qualcomm.com — Internship & Early Career
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="amd advanced micro devices markham software hardware internship coop canada chip gpu">
+      <div class="card-top"><span class="company-name">AMD Canada (Markham)</span><span class="company-num">#30</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE/Hardware</span></div>
+      <p class="desc">AMD has a major engineering presence in Markham (graphics, CPU, embedded). Hires firmware, software, and hardware co-op students.</p>
+      <a class="card-link" href="https://careers.amd.com/students/jobs" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        careers.amd.com/students
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="oracle canada mississauga software cloud engineering internship coop database">
+      <div class="card-top"><span class="company-name">Oracle Canada (Mississauga)</span><span class="company-num">#31</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE/Cloud</span></div>
+      <p class="desc">Oracle has a major development office in Mississauga. Hires software engineers and cloud infrastructure interns. Search "Canada" on their careers page.</p>
+      <a class="card-link" href="https://careers.oracle.com/jobs/#en/sites/jobsearch/requisitions?keyword=intern&location=Canada" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        oracle.com — Canada Intern Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="salesforce canada toronto software engineering data cloud coop internship futureforce">
+      <div class="card-top"><span class="company-name">Salesforce Canada</span><span class="company-num">#32</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">Data/AI</span></div>
+      <p class="desc">Futureforce University program. 12-week internships and 16-week co-ops in tech, product R&D, and data. Toronto office. Fall, winter, and spring terms available.</p>
+      <a class="card-link" href="https://www.salesforce.com/company/careers/university-recruiting/us-canada/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        salesforce.com — University Recruiting Canada
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="sap canada vancouver waterloo software engineering ai cloud internship coop iXp">
+      <div class="card-top"><span class="company-name">SAP Canada</span><span class="company-num">#33</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/Cloud</span></div>
+      <p class="desc">SAP iXp (Internship Experience Project) program. Hires agile developers, data engineers, and platform engineers in Vancouver and Waterloo offices.</p>
+      <a class="card-link" href="https://www.sap.com/canada/about/careers/university-programs.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        sap.com — University Programs Canada
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="nvidia toronto software hardware machine learning ai deep learning internship canada">
+      <div class="card-top"><span class="company-name">NVIDIA Canada (Toronto)</span><span class="company-num">#34</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/GPU</span></div>
+      <p class="desc">NVIDIA's Toronto office works on deep learning, GPU computing, and autonomous driving. Hires ML, SWE, and hardware interns. Highly competitive.</p>
+      <a class="card-link" href="https://nvidia.wd5.myworkdayjobs.com/NVIDIAExternalCareerSite?jobFamilyGroup=0c40f6bd1d8f10ae43ffda9ba2bd5a59" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        nvidia.com — University Recruiting
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="autodesk toronto software engineering data ml coop internship 3d design">
+      <div class="card-top"><span class="company-name">Autodesk Canada (Toronto)</span><span class="company-num">#35</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">ML</span></div>
+      <p class="desc">Autodesk's Toronto office works on next-gen design tools and ML-powered features. Hires ML developer interns and software engineering co-ops.</p>
+      <a class="card-link" href="https://www.autodesk.com/careers/job-search?term=intern&country=Canada" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        autodesk.com — Canada Intern Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="capital one canada toronto software engineering internship coop mobile backend">
+      <div class="card-top"><span class="company-name">Capital One Canada (Toronto)</span><span class="company-num">#36</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC/Fintech</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI</span></div>
+      <p class="desc">Large Toronto tech office. Regularly hires mobile, backend, and full-stack SWE interns, including for travel products and financial apps.</p>
+      <a class="card-link" href="https://www.capitalonecareers.com/search#q=intern&t=Jobs&numberOfResults=25" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        capitalonecareers.com — Intern Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="electronic arts ea toronto software engineering internship coop gaming">
+      <div class="card-top"><span class="company-name">Electronic Arts (EA) Canada</span><span class="company-num">#37</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC/Gaming</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">EA has studio presence in Canada. Hires software engineering and QA interns. Check their student programs for current openings.</p>
+      <a class="card-link" href="https://jobs.ea.com/search/?SearchKeyword=intern&SearchLocation=Canada" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        jobs.ea.com — Canada Intern Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="nokia canada wireless 5g embedded software engineering internship coop ottawa">
+      <div class="card-top"><span class="company-name">Nokia Canada (Ottawa)</span><span class="company-num">#38</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC/Telecom</span><span class="badge badge-swe">SWE/Embedded</span></div>
+      <p class="desc">Nokia has significant R&D presence in Ottawa for 5G and wireless technologies. Offers software and embedded systems engineering internships.</p>
+      <a class="card-link" href="https://www.careers.nokia.com/jobs/search/9141462" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        careers.nokia.com — Canada Internships
+      </a>
+    </div>
+
+    <div class="card" data-cat="mnc" data-tags="huawei canada markham ai storage software engineering coop internship research">
+      <div class="card-top"><span class="company-name">Huawei Canada (Markham)</span><span class="company-num">#39</span></div>
+      <div class="badges"><span class="badge badge-mnc">MNC</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/Storage</span></div>
+      <p class="desc">Huawei's large Markham R&D centre actively hires co-op students in AI storage, software engineering, networking, and embedded systems.</p>
+      <a class="card-link" href="https://career.huawei.com/reccampportal/portal5/campus-recruitment.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        huawei.com — Campus Recruitment
+      </a>
+    </div>
+
+  </div>
+
+  <p class="section-title">📊 Consulting & IT Services</p>
+  <div class="grid">
+
+    <div class="card" data-cat="consulting" data-tags="deloitte canada software consulting data ai coop internship technology toronto">
+      <div class="card-top"><span class="company-name">Deloitte Canada</span><span class="company-num">#40</span></div>
+      <div class="badges"><span class="badge badge-consulting">Consulting</span><span class="badge badge-swe">Tech</span><span class="badge badge-ai">AI</span></div>
+      <p class="desc">Canada's largest professional services firm. Actively recruits co-op/intern students in technology consulting, data analytics, cybersecurity, and AI/ML roles.</p>
+      <a class="card-link" href="https://www.deloitte.com/ca/en/careers/explore-your-fit/students.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        deloitte.com/ca — Students Page
+      </a>
+    </div>
+
+    <div class="card" data-cat="consulting" data-tags="accenture canada software technology consulting data cloud coop internship toronto">
+      <div class="card-top"><span class="company-name">Accenture Canada</span><span class="company-num">#41</span></div>
+      <div class="badges"><span class="badge badge-consulting">Consulting</span><span class="badge badge-swe">Tech</span></div>
+      <p class="desc">Global consulting and technology services firm with major Toronto presence. Hires tech/software interns in cloud, cybersecurity, data, and digital transformation roles.</p>
+      <a class="card-link" href="https://www.accenture.com/ca-en/careers/life-at-accenture/internships-careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        accenture.com/ca — Internships
+      </a>
+    </div>
+
+    <div class="card" data-cat="consulting" data-tags="cgi group canada software consulting it services coop internship students toronto">
+      <div class="card-top"><span class="company-name">CGI Group Canada</span><span class="company-num">#42</span></div>
+      <div class="badges"><span class="badge badge-consulting">IT Services</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">One of the world's largest IT and business consulting firms, founded in Canada. Actively hires co-op students nationwide in tech and consulting roles.</p>
+      <a class="card-link" href="https://www.cgi.com/canada/en-ca/startmycareer" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        cgi.com/canada — Start My Career
+      </a>
+    </div>
+
+    <div class="card" data-cat="consulting" data-tags="pwc canada technology consulting data software coop internship toronto">
+      <div class="card-top"><span class="company-name">PwC Canada</span><span class="company-num">#43</span></div>
+      <div class="badges"><span class="badge badge-consulting">Consulting</span><span class="badge badge-swe">Tech/Data</span></div>
+      <p class="desc">Big 4 firm offering tech consulting, data analytics, cybersecurity, and digital transformation co-ops. Offices in Toronto and across Canada.</p>
+      <a class="card-link" href="https://www.pwc.com/ca/en/careers/campus.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        pwc.com/ca — Campus Careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="consulting" data-tags="kpmg canada technology advisory data consulting coop internship toronto students">
+      <div class="card-top"><span class="company-name">KPMG Canada</span><span class="company-num">#44</span></div>
+      <div class="badges"><span class="badge badge-consulting">Consulting</span><span class="badge badge-swe">Tech</span></div>
+      <p class="desc">Big 4 firm with strong technology advisory practice in Canada. Recruits IT/tech co-op students for digital transformation, data, and analytics projects.</p>
+      <a class="card-link" href="https://home.kpmg/ca/en/home/careers/students.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        kpmg.com/ca — Students Page
+      </a>
+    </div>
+
+    <div class="card" data-cat="consulting" data-tags="ey ernst young canada technology consulting data engineering software coop internship">
+      <div class="card-top"><span class="company-name">EY Canada (Ernst & Young)</span><span class="company-num">#45</span></div>
+      <div class="badges"><span class="badge badge-consulting">Consulting</span><span class="badge badge-swe">Tech/Data</span></div>
+      <p class="desc">Big 4 firm with growing tech/AI practice in Canada. Hires tech co-op students in consulting, cybersecurity, data analytics, and digital transformation.</p>
+      <a class="card-link" href="https://www.ey.com/en_ca/careers/student-opportunities" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        ey.com/en_ca — Student Opportunities
+      </a>
+    </div>
+
+  </div>
+
+  <p class="section-title">📡 Telecom Companies</p>
+  <div class="grid">
+
+    <div class="card" data-cat="telecom" data-tags="telus canada technology coop internship software data engineering 5g digital health">
+      <div class="card-top"><span class="company-name">TELUS</span><span class="company-num">#46</span></div>
+      <div class="badges"><span class="badge badge-telecom">Telecom</span><span class="badge badge-swe">SWE/Tech</span></div>
+      <p class="desc">Canada's leading telecom and tech company. Rotational Next Generation program plus tech and engineering co-ops in 5G, cloud, digital health, and data.</p>
+      <a class="card-link" href="https://www.telus.com/en/about/careers/students-grads/co-op" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        telus.com — Co-op & Internship
+      </a>
+    </div>
+
+    <div class="card" data-cat="telecom" data-tags="bell canada media software engineering data internship coop toronto technology">
+      <div class="card-top"><span class="company-name">Bell Canada</span><span class="company-num">#47</span></div>
+      <div class="badges"><span class="badge badge-telecom">Telecom</span><span class="badge badge-swe">SWE/Tech</span></div>
+      <p class="desc">One of Canada's largest communications companies. Hires software, data, and IT engineering interns in Toronto and across Canada.</p>
+      <a class="card-link" href="https://jobs.bell.ca/ca/en/students" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        jobs.bell.ca — Students Page
+      </a>
+    </div>
+
+    <div class="card" data-cat="telecom" data-tags="rogers communications software engineering data coop internship toronto technology wireless">
+      <div class="card-top"><span class="company-name">Rogers Communications</span><span class="company-num">#48</span></div>
+      <div class="badges"><span class="badge badge-telecom">Telecom</span><span class="badge badge-swe">SWE/Tech</span></div>
+      <p class="desc">Major Canadian telecom/media company headquartered in Toronto. Offers technology and engineering co-op terms in software, data, and platform engineering.</p>
+      <a class="card-link" href="https://jobs.rogers.com/go/Students/2354617/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        jobs.rogers.com — Students Portal
+      </a>
+    </div>
+
+  </div>
+
+  <p class="section-title">🛡️ Insurance & Financial Services</p>
+  <div class="grid">
+
+    <div class="card" data-cat="insurance" data-tags="manulife financial software data ai engineering coop internship toronto">
+      <div class="card-top"><span class="company-name">Manulife Financial</span><span class="company-num">#49</span></div>
+      <div class="badges"><span class="badge badge-insurance">Insurance/Finance</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">AI/Data</span></div>
+      <p class="desc">Top Canadian insurer with a dedicated AI & Data Science internship program. Expanding early-talent pathways for ML engineers and data scientists in Toronto.</p>
+      <a class="card-link" href="https://careers.manulife.com/global/en/internship-co-op" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        careers.manulife.com — Internship & Co-op
+      </a>
+    </div>
+
+    <div class="card" data-cat="insurance" data-tags="sun life financial software data engineering coop internship toronto waterloo">
+      <div class="card-top"><span class="company-name">Sun Life Financial</span><span class="company-num">#50</span></div>
+      <div class="badges"><span class="badge badge-insurance">Insurance</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">Data</span></div>
+      <p class="desc">Major Canadian insurer offering co-op and summer internship terms throughout the year. Toronto, Waterloo, and Montreal offices for software and data engineers.</p>
+      <a class="card-link" href="https://www.sunlife.ca/en/careers/student-and-new-graduate-programs/co-op-and-summer-internship-opportunities/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        sunlife.ca — Co-op & Internship
+      </a>
+    </div>
+
+    <div class="card" data-cat="insurance" data-tags="intact financial insurance data science software engineering coop internship toronto">
+      <div class="card-top"><span class="company-name">Intact Financial Corporation</span><span class="company-num">#51</span></div>
+      <div class="badges"><span class="badge badge-insurance">Insurance</span><span class="badge badge-swe">SWE</span><span class="badge badge-ai">Data/ML</span></div>
+      <p class="desc">Canada's largest property & casualty insurer. Hires data science and software engineering interns. Data science co-ops available 4–8 month terms.</p>
+      <a class="card-link" href="https://careers.intactfc.com/ca/en/students" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        intactfc.com — Students Page
+      </a>
+    </div>
+
+    <div class="card" data-cat="insurance" data-tags="aviva canada insurance software it cybersecurity coop internship toronto">
+      <div class="card-top"><span class="company-name">Aviva Canada</span><span class="company-num">#52</span></div>
+      <div class="badges"><span class="badge badge-insurance">Insurance</span><span class="badge badge-swe">IT/SWE</span></div>
+      <p class="desc">Major Canadian insurer hiring IT co-op students in cybersecurity governance, quality engineering, and Java development. Toronto-based.</p>
+      <a class="card-link" href="https://jobs.aviva.ca/search/?SearchKeyword=coop&SearchLocation=Canada" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        jobs.aviva.ca — Co-op Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="insurance" data-tags="omers ontario municipal employees retirement fund software data coop internship toronto">
+      <div class="card-top"><span class="company-name">OMERS (Ontario Pension)</span><span class="company-num">#53</span></div>
+      <div class="badges"><span class="badge badge-insurance">Pension/Finance</span><span class="badge badge-swe">Tech/Data</span></div>
+      <p class="desc">Ontario's large pension fund. Hires software, data engineering, and quantitative analytics co-op students at their Toronto headquarters.</p>
+      <a class="card-link" href="https://www.omers.com/careers/students-and-new-grads" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        omers.com — Students & New Grads
+      </a>
+    </div>
+
+    <div class="card" data-cat="insurance" data-tags="mackenzie investments asset management software data engineering coop internship toronto gta">
+      <div class="card-top"><span class="company-name">Mackenzie Investments</span><span class="company-num">#54</span></div>
+      <div class="badges"><span class="badge badge-insurance">Asset Mgmt</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Large Canadian asset manager in GTA. Offers software developer platform and data engineering co-op and internship positions (summer, 4–16 months).</p>
+      <a class="card-link" href="https://www.mackenzieinvestments.com/en/about/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        mackenzieinvestments.com — Careers
+      </a>
+    </div>
+
+  </div>
+
+  <p class="section-title">🏢 Other Notable Employers</p>
+  <div class="grid">
+
+    <div class="card" data-cat="other" data-tags="government canada federal public service software data it coop internship post secondary">
+      <div class="card-top"><span class="company-name">Government of Canada (Federal)</span><span class="company-num">#55</span></div>
+      <div class="badges"><span class="badge badge-other">Government</span><span class="badge badge-swe">IT/SWE</span></div>
+      <p class="desc">The Post-Secondary Co-op/Internship Program places students in IT, software, and data roles across federal agencies.</p>
+      <a class="card-link" href="https://www.canada.ca/en/public-service-commission/jobs/services/recruitment/students/coop-internship.html" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        canada.ca — PS Co-op/Internship Program
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="ge healthcare mississauga software qa engineering coop internship ontario medical">
+      <div class="card-top"><span class="company-name">GE HealthCare Canada (Mississauga)</span><span class="company-num">#56</span></div>
+      <div class="badges"><span class="badge badge-other">Healthcare Tech</span><span class="badge badge-swe">SWE/QA</span></div>
+      <p class="desc">Medical device and healthcare technology company in Mississauga. Hires quality assurance, software, and systems engineering interns.</p>
+      <a class="card-link" href="https://jobs.gehealthcare.com/en/search-results?keywords=intern&location=Canada" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        gehealthcare.com — Canada Intern Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="sickkids hospital toronto software data research coop internship it applications summer">
+      <div class="card-top"><span class="company-name">SickKids Hospital (Toronto)</span><span class="company-num">#57</span></div>
+      <div class="badges"><span class="badge badge-other">Research/Health</span><span class="badge badge-swe">IT/Research</span></div>
+      <p class="desc">The Hospital for Sick Children hires summer IT research students in applications teams, data science, and clinical informatics roles.</p>
+      <a class="card-link" href="https://www.sickkids.ca/en/careers/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        sickkids.ca — Careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="canada post software data engineering IT coop internship crown corporation">
+      <div class="card-top"><span class="company-name">Canada Post</span><span class="company-num">#58</span></div>
+      <div class="badges"><span class="badge badge-other">Crown Corp</span><span class="badge badge-swe">IT/SWE</span></div>
+      <p class="desc">Crown corporation actively hiring co-op students in IT and software engineering roles.</p>
+      <a class="card-link" href="https://jobs.canadapost.ca/go/Students/2354617/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        canadapost.ca — Students Portal
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="magna powertrain automotive software embedded coop internship aurora ontario engineering">
+      <div class="card-top"><span class="company-name">Magna International (Aurora, ON)</span><span class="company-num">#59</span></div>
+      <div class="badges"><span class="badge badge-other">Auto/Manufacturing</span><span class="badge badge-swe">SWE/Embedded</span></div>
+      <p class="desc">World's largest auto parts manufacturer, headquartered in Aurora, Ontario. Hires IT, software, and embedded systems co-op students across multiple divisions.</p>
+      <a class="card-link" href="https://www.magna.com/company/careers/students" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        magna.com — Student Careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="ontario power generation nuclear software data engineering coop internship clarington ontario">
+      <div class="card-top"><span class="company-name">Ontario Power Generation (OPG)</span><span class="company-num">#60</span></div>
+      <div class="badges"><span class="badge badge-other">Energy/Crown</span><span class="badge badge-swe">IT/SWE</span></div>
+      <p class="desc">Ontario's Crown electricity generator. Hires IT, software, and data engineering co-op students. Good option for students interested in critical infrastructure tech.</p>
+      <a class="card-link" href="https://www.opg.com/careers/students/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        opg.com — Students & Co-op
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="oxford properties real estate software data asset management coop internship toronto">
+      <div class="card-top"><span class="company-name">Oxford Properties (Toronto)</span><span class="company-num">#61</span></div>
+      <div class="badges"><span class="badge badge-other">Real Estate</span><span class="badge badge-swe">Data/Tech</span></div>
+      <p class="desc">Major Canadian real estate company (OMERS subsidiary). Hires asset management and data analytics interns/co-ops in Toronto (4 months, summer).</p>
+      <a class="card-link" href="https://www.oxfordproperties.com/careers" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        oxfordproperties.com — Careers
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="procter gamble pg digital technology internship coop toronto engineering">
+      <div class="card-top"><span class="company-name">Procter & Gamble Canada</span><span class="company-num">#62</span></div>
+      <div class="badges"><span class="badge badge-other">Consumer Goods</span><span class="badge badge-swe">IT/Digital Tech</span></div>
+      <p class="desc">P&G's Digital Technologies Co-op program. Hires tech-savvy students for digital and data engineering roles at Toronto offices.</p>
+      <a class="card-link" href="https://www.pgcareers.com/global/en/search-results?keywords=coop&location=Canada" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        pgcareers.com — Canada Co-op Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="aecon infrastructure engineering IT project software coop internship toronto canada">
+      <div class="card-top"><span class="company-name">Aecon Group</span><span class="company-num">#63</span></div>
+      <div class="badges"><span class="badge badge-other">Infrastructure</span><span class="badge badge-swe">IT/SWE</span></div>
+      <p class="desc">Major Canadian infrastructure and construction company. Hires co-op students in project management, IT, and software roles across Ontario offices.</p>
+      <a class="card-link" href="https://www.aecon.com/about/careers/students" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        aecon.com — Students & Co-op
+      </a>
+    </div>
+
+    <div class="card" data-cat="tech" data-tags="ansys simulation software engineering internship coop waterloo vancouver canada">
+      <div class="card-top"><span class="company-name">Ansys Canada (Waterloo/Vancouver)</span><span class="company-num">#64</span></div>
+      <div class="badges"><span class="badge badge-tech">Simulation/Tech</span><span class="badge badge-swe">SWE</span></div>
+      <p class="desc">Engineering simulation software company with Canadian R&D offices in Waterloo and Vancouver. Offers software dev and testing intern positions.</p>
+      <a class="card-link" href="https://careers.ansys.com/jobs/search?keywords=intern&location=Canada" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        ansys.com — Canada Intern Search
+      </a>
+    </div>
+
+    <div class="card" data-cat="other" data-tags="sanofi biopharma digital data science ai coop internship toronto mississauga">
+      <div class="card-top"><span class="company-name">Sanofi Canada (Mississauga)</span><span class="company-num">#65</span></div>
+      <div class="badges"><span class="badge badge-other">Pharma</span><span class="badge badge-ai">Data Science</span></div>
+      <p class="desc">Global pharmaceutical company with a Digital co-op program in Mississauga. Hires data science, AI, and digital transformation co-op students.</p>
+      <a class="card-link" href="https://www.sanofi.com/en/careers/students" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        sanofi.com — Students Page
+      </a>
+    </div>
+
+  </div>
+
+  <p class="section-title">📋 Bonus Resources</p>
+  <div class="grid">
+    <div class="card" data-cat="other" data-tags="hanzilla canada internship coop daily updated job board tech finance">
+      <div class="card-top"><span class="company-name">Hanzilla.co — Daily Canadian Co-op Board</span><span class="company-num">🔗</span></div>
+      <div class="badges"><span class="badge badge-other">Job Board</span></div>
+      <p class="desc">Daily-updated directory of Canadian internship and co-op postings from real company career pages. Grouped by track (tech, finance, engineering).</p>
+      <a class="card-link" href="https://jobs.hanzilla.co/internships/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        jobs.hanzilla.co/internships
+      </a>
+    </div>
+    <div class="card" data-cat="other" data-tags="github canadian tech internships list crowdsourced 2025 2026">
+      <div class="card-top"><span class="company-name">GitHub — Canadian Tech Internships List</span><span class="company-num">🔗</span></div>
+      <div class="badges"><span class="badge badge-other">Resource</span></div>
+      <p class="desc">Community-maintained GitHub repo with links to Canadian tech internships and new grad jobs, updated throughout recruitment season.</p>
+      <a class="card-link" href="https://github.com/jenndryden/Canadian-Tech-Internships-and-New-Grad-2025" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        GitHub — Canadian Tech Internships List
+      </a>
+    </div>
+  </div>
+
+  <div id="noResults" class="no-results">No companies found matching your search. Try a different keyword.</div>
+</main>
+
+<script>
+  let activeCategory = 'all';
+
+  function filterCards() {
+    const query = document.getElementById('searchInput').value.toLowerCase();
+    const cards = document.querySelectorAll('.card');
+    let count = 0;
+
+    cards.forEach(card => {
+      const tags = (card.dataset.tags || '').toLowerCase();
+      const name = card.querySelector('.company-name')?.textContent.toLowerCase() || '';
+      const desc = card.querySelector('.desc')?.textContent.toLowerCase() || '';
+      const cat = card.dataset.cat || '';
+
+      const matchQuery = !query || tags.includes(query) || name.includes(query) || desc.includes(query);
+      const matchCat = activeCategory === 'all' || cat === activeCategory;
+
+      if (matchQuery && matchCat) {
+        card.classList.remove('hidden');
+        count++;
+      } else {
+        card.classList.add('hidden');
+      }
+    });
+
+    document.getElementById('countLabel').textContent = count + ' compan' + (count === 1 ? 'y' : 'ies');
+    document.getElementById('noResults').style.display = count === 0 ? 'block' : 'none';
+  }
+
+  function filterCat(cat, btn) {
+    activeCategory = cat;
+    document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    filterCards();
+  }
+</script>
+</body>
+</html>
