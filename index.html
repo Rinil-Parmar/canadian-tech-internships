@@ -226,6 +226,7 @@
   .card[data-cat="telecom"]::before { background: var(--accent2); }
   .card[data-cat="other"]::before { background: var(--red); }
   .card[data-cat="insurance"]::before { background: #fb923c; }
+  .card[data-cat="windsor"]::before { background: #2dd4bf; }
 
   .card:hover {
     border-color: rgba(37,99,235,0.5);
@@ -280,6 +281,7 @@
   .badge-telecom { background: rgba(56,189,248,0.15); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.3); }
   .badge-insurance { background: rgba(251,146,60,0.15); color: #fdba74; border: 1px solid rgba(251,146,60,0.3); }
   .badge-other { background: rgba(244,63,94,0.15); color: #fb7185; border: 1px solid rgba(244,63,94,0.3); }
+  .badge-windsor { background: rgba(45,212,191,0.15); color: #2dd4bf; border: 1px solid rgba(45,212,191,0.3); }
   .badge-ai { background: rgba(168,85,247,0.15); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.3); }
   .badge-swe { background: rgba(20,184,166,0.15); color: #5eead4; border: 1px solid rgba(20,184,166,0.3); }
 
@@ -345,7 +347,7 @@
 <body>
 
 <header>
-  <div class="header-tag">🍁 Canada · Fall 2025 / 2026</div>
+  <div class="header-tag">🍁 Canada · 2026 / 2027</div>
   <h1>Co-op & Internship <em>Directory</em></h1>
   <p class="header-sub">65+ companies hiring Computer Engineering & IT students across Toronto, Ontario, and Canada-wide. Roles in Software Engineering, AI/ML, Data Science & more.</p>
   <div class="stats-row">
@@ -383,6 +385,7 @@
     <button class="filter-btn" onclick="filterCat('telecom', this)">📡 Telecom</button>
     <button class="filter-btn" onclick="filterCat('insurance', this)">🛡️ Insurance</button>
     <button class="filter-btn" onclick="filterCat('other', this)">🏢 Other</button>
+    <button class="filter-btn" onclick="filterCat('windsor', this)">📍 Windsor</button>
   </div>
   <span class="count-label" id="countLabel">65 companies</span>
 </div>
@@ -1073,6 +1076,64 @@
 
   </div>
 
+  <p class="section-title">📍 Windsor / Essex County — Local Tech Employers</p>
+  <div class="grid">
+    <div class="card" data-cat="windsor" data-tags="rocket innovation studio windsor software engineering data science coop internship uwindsor">
+      <div class="card-top"><span class="company-name">Rocket Innovation Studio</span><span class="company-num">Windsor</span></div>
+      <div class="badges"><span class="badge badge-windsor">Software</span><span class="badge badge-windsor">Data Science</span></div>
+      <p class="desc">Windsor-based software product studio and active University of Windsor co-op partner. Hires data scientist interns and software developers each term. Students work on live products with mentors.</p>
+      <a class="card-link" href="https://rocketinnovationstudio.ca/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        rocketinnovationstudio.ca
+      </a>
+    </div>
+    <div class="card" data-cat="windsor" data-tags="level one robotics controls windsor automation industrial engineering coop internship">
+      <div class="card-top"><span class="company-name">Level One Robotics &amp; Controls</span><span class="company-num">Windsor</span></div>
+      <div class="badges"><span class="badge badge-windsor">Robotics</span><span class="badge badge-windsor">Automation</span></div>
+      <p class="desc">Windsor-based industrial automation and robotics engineering firm. Recruits co-op and internship students for robotics, controls, and software roles. Strong automotive corridor ties.</p>
+      <a class="card-link" href="https://www.leveloneinc.com/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        leveloneinc.com
+      </a>
+    </div>
+    <div class="card" data-cat="windsor" data-tags="aqlio software consulting digital transformation ai enterprise windsor essex coop internship">
+      <div class="card-top"><span class="company-name">Aqlio</span><span class="company-num">Windsor</span></div>
+      <div class="badges"><span class="badge badge-windsor">Consulting</span><span class="badge badge-windsor">AI</span></div>
+      <p class="desc">Windsor-Essex software consulting firm specializing in digital transformation, AI solutions, and enterprise applications. Check careers page for co-op and internship openings.</p>
+      <a class="card-link" href="https://aqlio.com/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        aqlio.com
+      </a>
+    </div>
+    <div class="card" data-cat="windsor" data-tags="red piston software development windsor mobile web coop internship">
+      <div class="card-top"><span class="company-name">Red Piston Inc.</span><span class="company-num">Windsor</span></div>
+      <div class="badges"><span class="badge badge-windsor">Software</span><span class="badge badge-windsor">Mobile</span></div>
+      <p class="desc">Windsor software development studio building mobile and web products. Small team environment — interns get hands-on exposure across the full stack. Check their site for openings.</p>
+      <a class="card-link" href="https://www.redpiston.com/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        redpiston.com
+      </a>
+    </div>
+    <div class="card" data-cat="windsor" data-tags="optimotive robotics automation software windsor coop internship embedded">
+      <div class="card-top"><span class="company-name">Optimotive</span><span class="company-num">Windsor</span></div>
+      <div class="badges"><span class="badge badge-windsor">Robotics</span><span class="badge badge-windsor">Embedded</span></div>
+      <p class="desc">Windsor-based robotics company building automated platforms for challenging environments. Opportunities in embedded software, controls, and systems engineering. Relevant to automotive/industrial co-ops.</p>
+      <a class="card-link" href="https://www.optimotive.com/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        optimotive.com
+      </a>
+    </div>
+    <div class="card" data-cat="windsor" data-tags="wetech alliance windsor essex tech ecosystem job board startups innovation coop">
+      <div class="card-top"><span class="company-name">WEtech Alliance — Windsor Tech Job Board</span><span class="company-num">🔗</span></div>
+      <div class="badges"><span class="badge badge-windsor">Job Board</span><span class="badge badge-windsor">Ecosystem</span></div>
+      <p class="desc">Regional Innovation Centre for Windsor-Essex and Chatham-Kent. Hosts a live job board with tech roles from local startups and companies. Best starting point for Windsor-area co-op hunting.</p>
+      <a class="card-link" href="https://www.wetech-alliance.com/jobs/" target="_blank">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/></svg>
+        wetech-alliance.com/jobs
+      </a>
+    </div>
+  </div>
+
   <p class="section-title">📋 Bonus Resources</p>
   <div class="grid">
     <div class="card" data-cat="other" data-tags="hanzilla canada internship coop daily updated job board tech finance">
@@ -1084,7 +1145,7 @@
         jobs.hanzilla.co/internships
       </a>
     </div>
-    <div class="card" data-cat="other" data-tags="github canadian tech internships list crowdsourced 2025 2026">
+    <div class="card" data-cat="other" data-tags="github canadian tech internships list crowdsourced 2026 2027">
       <div class="card-top"><span class="company-name">GitHub — Canadian Tech Internships List</span><span class="company-num">🔗</span></div>
       <div class="badges"><span class="badge badge-other">Resource</span></div>
       <p class="desc">Community-maintained GitHub repo with links to Canadian tech internships and new grad jobs, updated throughout recruitment season.</p>
